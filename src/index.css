@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  min-height: 100%;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  color: #0f172a;
+}
+
+.dark body {
+  color: #f1f5f9;
+}
+
+/* Ticket perforations */
+.ticket {
+  position: relative;
+}
+.ticket::before,
+.ticket::after {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #f8fafc;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.dark .ticket::before,
+.dark .ticket::after {
+  background: #0b1220;
+}
+.ticket::before { left: -12px; }
+.ticket::after { right: -12px; }
+
+/* Fake barcode */
+.barcode {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #0f172a 0 2px,
+    transparent 2px 4px,
+    #0f172a 4px 7px,
+    transparent 7px 9px,
+    #0f172a 9px 10px,
+    transparent 10px 13px
+  );
+  height: 48px;
+  border-radius: 4px;
+}
+.dark .barcode {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #f1f5f9 0 2px,
+    transparent 2px 4px,
+    #f1f5f9 4px 7px,
+    transparent 7px 9px,
+    #f1f5f9 9px 10px,
+    transparent 10px 13px
+  );
+}
